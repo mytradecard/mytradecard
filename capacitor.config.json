@@ -1,0 +1,11 @@
+{
+  "appId": "com.tomar.tradecard",
+  "appName": "My TradeCard",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#0b0b0b"
+    }
+  }
+}
