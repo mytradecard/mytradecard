@@ -1,0 +1,15 @@
+{
+  "appId": "com.mytradecard.app",
+  "appName": "My TradeCard",
+  "webDir": "www",
+  "server": {
+    "url": "https://mytradecard.github.io/",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#0b0b0b"
+    }
+  }
+}
