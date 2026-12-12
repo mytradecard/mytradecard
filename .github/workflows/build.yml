@@ -16,13 +16,14 @@ jobs:
       - run: npx cap add android
       - run: mkdir -p assets && cp icon-foreground.png icon-background.png icon-only.png splash.png assets/
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#0e0e10' --splashBackgroundColor '#0e0e10'
-      - name: Hide system splash icon
+      - name: Solid launch splash (no stretched image)
         run: |
           python3 - <<'EOF'
           p='android/app/src/main/res/values/styles.xml'
           s=open(p,encoding='utf-8').read()
           old='<item name="android:background">@drawable/splash</item>'
-          new=old+'<item name="windowSplashScreenBackground">#0e0e10</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>'
+          assert old in s, 'styles.xml line not found'
+          new='<item name="android:background">#0e0e10</item><item name="windowSplashScreenBackground">#0e0e10</item><item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>'
           open(p,'w',encoding='utf-8').write(s.replace(old,new))
           EOF
       - run: npx cap sync android
