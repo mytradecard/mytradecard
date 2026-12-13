@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "60247257794",
+    "firebase_url": "https://tg-toyaz-default-rtdb.firebaseio.com",
+    "project_id": "tg-toyaz",
+    "storage_bucket": "tg-toyaz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:60247257794:android:419091355c18b5c9e9415b",
+        "android_client_info": {
+          "package_name": "com.mytradecard.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "60247257794-ad8civikokp5hb9n9okhp7i0qsbit557.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mytradecard.app",
+            "certificate_hash": "280b858ba106e648e94c4735ba0ce32a174d2115"
+          }
+        },
+        {
+          "client_id": "60247257794-5pb8angsm2ikv8p5505u1echl0tqbup0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU9rhWaNwT_FALOXSB7oqJkAlBuR9A1_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "60247257794-5pb8angsm2ikv8p5505u1echl0tqbup0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
