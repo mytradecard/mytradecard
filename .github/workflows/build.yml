@@ -14,6 +14,10 @@ jobs:
           java-version: 17
       - run: npm install
       - run: npx cap add android
+      - name: Google sign-in setup
+        run: |
+          cp google-services.json android/app/google-services.json
+          sed -i '/ext {/a \    rgcfaIncludeGoogle = true' android/variables.gradle
       - run: mkdir -p assets && cp icon-foreground.png icon-background.png icon-only.png splash.png assets/
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#0e0e10' --splashBackgroundColor '#0e0e10'
       - name: Solid launch splash (no stretched image)
@@ -27,8 +31,21 @@ jobs:
           open(p,'w',encoding='utf-8').write(s.replace(old,new))
           EOF
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build signed release
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          cd android && chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/release.jks" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias=My_Tradecard \
+            -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
       - uses: actions/upload-artifact@v4
         with:
-          name: app-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: app-release
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
