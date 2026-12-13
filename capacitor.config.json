@@ -8,6 +8,10 @@
     "cleartext": false
   },
   "plugins": {
+    "FirebaseAuthentication": {
+      "skipNativeAuth": true,
+      "providers": ["google.com"]
+    },
     "SplashScreen": {
       "launchAutoHide": false,
       "launchFadeOutDuration": 300,
