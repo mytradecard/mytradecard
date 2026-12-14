@@ -31,6 +31,8 @@ jobs:
           open(p,'w',encoding='utf-8').write(s.replace(old,new))
           EOF
       - run: npx cap sync android
+      - name: Back button fix
+        run: cp MainActivity.java android/app/src/main/java/com/mytradecard/app/MainActivity.java
       - name: Build signed release
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
